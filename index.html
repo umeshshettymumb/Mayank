@@ -14,6 +14,9 @@ main{max-width:900px;margin:0 auto;padding:28px 16px 48px}
 h1{margin:0;font-size:1.7rem}
 p.sub{margin:4px 0 18px;color:var(--mute)}
 input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+h3{margin:24px 0 0;font-size:1.15rem}
+.empty{color:var(--mute)}
+#lockbtn{font:inherit;font-size:.85rem;margin-left:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px}
 ul{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 a.app{display:flex;gap:14px;height:100%;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}
 a.app:hover,a.app:focus-visible{border-color:var(--c)}
@@ -28,25 +31,45 @@ h2{font-size:1.05rem;margin:0 0 4px}
   <h1>My Prototypes</h1>
   <p class="sub" id="count"></p>
   <input id="q" type="search" placeholder="Search prototypes" aria-label="Search prototypes">
-  <ul id="list"></ul>
+  <h3>🌐 Public</h3>
+  <ul id="public"></ul>
+  <h3>🔒 Locked <button id="lockbtn" type="button" hidden>Lock again</button></h3>
+  <div id="gate"></div>
+  <ul id="locked"></ul>
 </main>
+<script src="lock.js"></script>
 <script src="apps.js"></script>
 <script>
-const list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count');
+const $=i=>document.getElementById(i),q=$('q');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function card(a){
+  const li=el('li'),link=el('a','app'),body=el('div');
+  link.href=a.path;link.style.setProperty('--c',a.color);
+  const icon=el('span','icon',a.icon);icon.setAttribute('aria-hidden','true');
+  body.append(el('h2','',a.name),el('p','d',a.description),el('span','s',a.status));
+  link.append(icon,body);li.append(link);return li;
+}
 function draw(){
   const f=q.value.trim().toLowerCase();
-  const apps=(window.APPS||[]).filter(a=>(a.name+a.description).toLowerCase().includes(f));
-  list.replaceChildren(...apps.map(a=>{
-    const li=el('li'),link=el('a','app'),body=el('div');
-    link.href=a.path;link.style.setProperty('--c',a.color);
-    const icon=el('span','icon',a.icon);icon.setAttribute('aria-hidden','true');
-    body.append(el('h2','',a.name),el('p','d',a.description),el('span','s',a.status));
-    link.append(icon,body);li.append(link);return li;
-  }));
-  count.textContent=apps.length+(apps.length===1?' prototype':' prototypes');
+  let shown=0;
+  for(const cat of ['public','locked']){
+    // anything not marked "public" is treated as locked
+    const all=(window.APPS||[]).filter(a=>(a.category==='public'?'public':'locked')===cat);
+    const apps=cat==='locked'&&!Lock.open?[]:all.filter(a=>(a.name+a.description).toLowerCase().includes(f));
+    shown+=apps.length;
+    const hidden=cat==='locked'&&!Lock.open;
+    $(cat).replaceChildren(...apps.map(card));
+    if(!apps.length&&!hidden)$(cat).append(el('li','empty',f?'No matches.':'No prototypes here yet.'));
+  }
+  $('count').textContent=shown+(shown===1?' prototype':' prototypes')+' shown';
+  $('lockbtn').hidden=!Lock.open;
+  if(Lock.open)$('gate').replaceChildren();
+  else if(!$('gate').firstChild)$('gate').append(Lock.form(draw));
 }
-q.addEventListener('input',draw);draw();
+q.addEventListener('input',draw);
+$('lockbtn').onclick=()=>{Lock.lock();draw()};
+addEventListener('pageshow',draw);
+draw();
 </script>
 </body>
 </html>

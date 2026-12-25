@@ -6,6 +6,7 @@ window.APPS = [
     icon: "🏝️",
     color: "#0f766e",
     path: "prototypes/villa-marketing/index.html",
-    status: "Prototype"
+    status: "Prototype",
+    category: "locked"   // "public" or "locked"
   }
 ];
