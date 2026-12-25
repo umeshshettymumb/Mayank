@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Villa Neesham Grande Marketing Plan</title>
-<meta name="claude:search" content="A marketing plan for Villa Neesham Grande in Benaulim, South Goa. It has a monthly revenue calculator, channel priorities, offers, a season calendar and a 90-day checklist.">
+<title>Holiday Villa Marketing Plan</title>
+<meta name="claude:search" content="A generic marketing plan template for a holiday villa, with a revenue calculator, channels, offers, a season calendar and a 90-day checklist.">
 <style>
 [data-protected] main{display:none}
 :root{--bg:#f4f7f6;--card:#fff;--ink:#14211f;--mute:#5a6966;--line:#dbe4e2;--acc:#0f766e;--on:#fff;--warn:#b45309}
@@ -21,7 +21,7 @@ nav button{flex:none;font:inherit;border:1px solid var(--line);background:var(--
 nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 label{display:block;margin:12px 0 0}
-input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number]{display:block;width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .big{font-size:2rem;font-weight:700}
 .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc)}
@@ -36,8 +36,8 @@ ul{padding-left:20px;margin:6px 0}
 <body>
 <main>
 <a href="../../index.html">← All prototypes</a>
-<h1>🏝️ Villa Neesham Grande</h1>
-<div class="mute">3-bedroom private pool villa · Benaulim, South Goa · Marketing plan 2027</div>
+<h1>🏝️ Holiday Villa</h1>
+<div class="mute">A generic marketing plan template</div>
 <nav role="tablist">
   <button role="tab" data-t="goal">Goal</button>
   <button role="tab" data-t="channels">Channels</button>
@@ -48,51 +48,45 @@ ul{padding-left:20px;margin:6px 0}
 
 <div id="goal" class="tab">
 <section>
-  <h2>Target: ₹1,00,000 a month</h2>
-  <label>Nightly rate: <b id="rv"></b><input id="rate" type="range" min="4000" max="15000" step="500" value="8500"></label>
-  <label>Nights booked per month: <b id="nv"></b><input id="nights" type="range" min="0" max="30" value="12"></label>
-  <label>Share booked direct: <b id="dv"></b><input id="direct" type="range" min="0" max="100" step="5" value="40"></label>
-  <label>Platform commission (assumed): <b id="cv"></b><input id="comm" type="range" min="0" max="30" value="15"></label>
+  <h2>Revenue calculator</h2>
+  <p class="mute">Enter your own numbers. They are kept only in this browser.</p>
+  <label>Monthly target<input id="target" type="number" min="0" inputmode="numeric"></label>
+  <label>Nightly rate<input id="rate" type="number" min="0" inputmode="numeric"></label>
+  <label>Nights booked per month<input id="nights" type="number" min="0" max="31" inputmode="numeric"></label>
+  <label>Share booked direct (%)<input id="direct" type="number" min="0" max="100" inputmode="numeric"></label>
+  <label>Platform commission (%)<input id="comm" type="number" min="0" max="100" inputmode="numeric"></label>
   <p class="mute">After commission, before running costs</p>
-  <div class="big" id="net"></div>
-  <div class="bar"><i id="fill"></i></div>
+  <div class="big" id="net">–</div>
+  <div class="bar"><i id="fill" style="width:0"></i></div>
   <p id="need"></p>
-</section>
-<section>
-  <h2>The main lever</h2>
-  <p>Rate matters more than volume. Aim for ₹7,000–₹10,000 a night, higher in peak season and lower midweek in monsoon.</p>
 </section>
 </div>
 
 <div id="channels" class="tab">
-<section><span class="tag">Start now</span><h2>Direct: website, WhatsApp, Google</h2><ul>
-<li>Show a "from ₹ per night" price on neeshamgrande.com</li>
-<li>State 3 bedrooms, guest capacity and the Google rating up front</li>
-<li>Remove or fix any empty counters on the home page</li>
-<li>Post weekly photos on Google Business Profile</li>
-<li>Send the referral pamphlet to past guests (3-night minimum)</li></ul></section>
+<section><span class="tag">Start now</span><h2>Direct</h2><ul>
+<li>Show a starting price, bedroom count and guest capacity on your website</li>
+<li>Keep your business listing and photos current</li>
+<li>Offer past guests a referral reward</li></ul></section>
 <section><span class="tag">Next</span><h2>Listing platforms</h2><ul>
-<li>Improve the Airbnb title, cover photo and reply time</li>
-<li>Add Booking.com and MakeMyTrip; assess StayVista</li>
-<li>Sync calendars to avoid double bookings</li></ul></section>
-<section><span class="tag">Then</span><h2>Paid: Instagram and Facebook</h2><ul>
-<li>Lead campaign to Mumbai, Pune, Bangalore and Delhi</li>
-<li>Vertical pool video as the lead creative</li>
-<li>Run a small test first; keep it only if cost per booking works</li></ul></section>
+<li>Improve title, cover photo and reply time</li>
+<li>Add more platforms and sync calendars</li></ul></section>
+<section><span class="tag">Then</span><h2>Paid social</h2><ul>
+<li>Target your main source cities</li>
+<li>Lead with a short video; test small first</li></ul></section>
 </div>
 
 <div id="offers" class="tab">
-<section><h2>Honeymoon</h2><p>Room decoration, cake, romantic dinner and couples' spa.</p></section>
-<section><h2>Golden Age</h2><p>Custom itinerary, cultural and spiritual tours, karaoke on request.</p></section>
-<section><span class="tag">To develop</span><h2>Reiki wellness weekends</h2><p>Hosted by Reiki Level 3 practitioners. Test one monsoon weekend before building a calendar.</p></section>
-<section><span class="tag">To develop</span><h2>Corporate offsites and celebrations</h2><p>Whole-villa booking with chef on call. Set house rules and a deposit first.</p></section>
+<section><h2>Couples</h2><p>Decoration, special dinner and a relaxing experience.</p></section>
+<section><h2>Seniors and families</h2><p>Relaxed itinerary and local tours.</p></section>
+<section><h2>Wellness stays</h2><p>Themed weekends for quieter months.</p></section>
+<section><h2>Groups and offsites</h2><p>Whole-property booking with clear house rules and a deposit.</p></section>
 </div>
 
 <div id="calendar" class="tab">
-<section><h2>Jan – Mar · Peak to shoulder</h2><p>Hold rates. Push couples and families; sell long weekends early.</p></section>
-<section><h2>Apr – May · Summer holidays</h2><p>Family packages. Start promoting in February.</p></section>
-<section><h2>Jun – Sep · Monsoon</h2><p>Wellness weekends, work-from-Goa weekly rates, 3-night offers.</p></section>
-<section><h2>Oct – Dec · Festive</h2><p>Open festive and New Year dates by September at peak rates.</p></section>
+<section><h2>Peak season</h2><p>Hold rates and sell long weekends early.</p></section>
+<section><h2>School holidays</h2><p>Promote family packages a few months ahead.</p></section>
+<section><h2>Low season</h2><p>Longer-stay and themed offers.</p></section>
+<section><h2>Festive dates</h2><p>Open bookings early at peak rates.</p></section>
 </div>
 
 <div id="plan" class="tab">
@@ -111,21 +105,22 @@ function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)
 tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);save('villa-tab',b.dataset.t)});
 const first=load('villa-tab','goal');show(tabs.some(b=>b.dataset.t===first)?first:'goal');
 
-const ids=['rate','nights','direct','comm'],inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const saved=load('villa-calc',{});ids.forEach(i=>{if(saved[i]!=null)$(i).value=saved[i]});
+const ids=['target','rate','nights','direct','comm'],num=n=>Math.round(n).toLocaleString();
+const saved=load('villa-calc-v2',{});ids.forEach(i=>{if(saved[i]!=null)$(i).value=saved[i]});
+try{localStorage.removeItem('villa-calc')}catch{}
 function calc(){
-  const [r,n,d,c]=ids.map(i=>+$(i).value),per=r*(1-(1-d/100)*c/100),net=per*n,need=Math.ceil(100000/per);
-  $('rv').textContent=inr(r);$('nv').textContent=n;$('dv').textContent=d+'%';$('cv').textContent=c+'%';
-  $('net').textContent=inr(net);$('fill').style.width=Math.min(100,net/1000)+'%';
-  $('need').textContent=need>30?'This rate cannot reach the target in one month.':'You need '+need+' nights a month at this rate to reach the target.';
-  save('villa-calc',Object.fromEntries(ids.map(i=>[i,$(i).value])));
+  const [t,r,n,d,c]=ids.map(i=>Math.max(0,+$(i).value||0)),per=r*(1-(1-Math.min(d,100)/100)*Math.min(c,100)/100),net=per*n;
+  $('net').textContent=r&&n?num(net):'–';
+  $('fill').style.width=(t?Math.min(100,net/t*100):0)+'%';
+  $('need').textContent=t&&per?'You need '+Math.ceil(t/per)+' nights a month at this rate to reach the target.':'';
+  save('villa-calc-v2',Object.fromEntries(ids.map(i=>[i,$(i).value])));
 }
 ids.forEach(i=>$(i).oninput=calc);calc();
 
 const tasks={
-a:['Set peak, shoulder and monsoon rates','Publish starting price and key facts on the website','Refresh photos and record 3 short pool videos','Ask recent guests for Google reviews','Share the referral pamphlet with past guests'],
-b:['List on Booking.com and MakeMyTrip','Sync all booking calendars','Contact 5 travel agents','Post twice a week on Instagram','Write the offsite package one-pager'],
-c:['Run a small Meta lead campaign','Reply to every lead the same day','Announce one Reiki wellness weekend','Review cost per booking and keep what works']};
+a:['Set peak and low season rates','Publish key facts on the website','Refresh photos and videos','Ask recent guests for reviews','Share a referral offer'],
+b:['List on more platforms','Sync all booking calendars','Contact travel agents','Post regularly on social media','Write a group booking one-pager'],
+c:['Run a small paid campaign','Reply to every lead the same day','Test one themed weekend','Review cost per booking']};
 const done=load('villa-done',{});
 document.querySelectorAll('[data-tasks]').forEach(box=>tasks[box.dataset.tasks].forEach((text,i)=>{
   const id=box.dataset.tasks+i,l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');
